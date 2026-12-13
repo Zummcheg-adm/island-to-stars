@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Остров"><meta name="theme-color" content="#084677">
+<title>От острова до звёзд</title>
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{display:grid;place-items:center;background:radial-gradient(ellipse at 68% 89%,#109dba,transparent 58%),linear-gradient(152deg,#122955,#075597);color:white;font-family:system-ui;text-align:center}section{padding:24px;max-width:560px}i{font-style:normal;font-size:72px}h1{font-size:clamp(23px,5vw,36px)}p{font-size:19px;line-height:1.55}.meter{height:9px;overflow:hidden;background:#134a6d;border-radius:20px}.meter b{display:block;width:40%;height:100%;border-radius:8px;background:#ffe273;animation:p 1s infinite ease-in-out alternate}@keyframes p{to{transform:translateX(150%)}}iframe{position:absolute;inset:0;border:0;width:100%;height:100%}button{background:#ffcf54;color:#152753;font:800 21px system-ui;border:none;border-radius:24px;padding:12px 24px}</style>
+</head><body><section><i>🏝️</i><h1>От острова до звёзд</h1><p id="label">Готовим приключение…</p><div class="meter"><b></b></div><button hidden onclick="location.reload()">Попробовать ещё раз</button></section>
+<script>
+(async()=>{
+ const label=document.getElementById('label'),code=location.hash.slice(1);
+ const fail=txt=>{label.textContent=txt;document.querySelector('.meter').hidden=true};
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(code)){fail('Для игры откройте личную ссылку целиком или наведите камеру на ваш QR-код.');return}
+ if(!window.crypto?.subtle){fail('Откройте полную ссылку в Safari через HTTPS.');return}
+ try{
+ const raw=Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+ const r=await fetch('./game.bin',{cache:'no-cache'});if(!r.ok)throw Error('load');
+ const body=new Uint8Array(await r.arrayBuffer());
+ const a=await crypto.subtle.decrypt({name:'AES-GCM',iv:body.slice(0,12)},key,body.slice(12));
+ label.textContent='Открываем остров…';
+ const frame=document.createElement('iframe');frame.title='От острова до звёзд';frame.allow='autoplay; fullscreen';frame.srcdoc=new TextDecoder().decode(a);frame.onload=()=>{document.querySelector('section').hidden=true};document.body.append(frame);
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+ }catch(e){fail('Не удалось открыть игру. Проверьте подключение и повторно отсканируйте свой QR-код.');document.querySelector('button').hidden=false}
+})();
+</script></body></html>
