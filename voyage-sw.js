@@ -1,7 +1,7 @@
 'use strict';
 const start=new URL('./voyage.html',self.location.href).href;
 const logo=new URL('./voyage.png',self.location.href).href;
-const cacheName='voyage-shell-p29';
+const cacheName='voyage-shell-p30';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const store=await caches.open(cacheName);
  await store.addAll([new Request(start,{cache:'reload'}),new Request(logo,{cache:'reload'})]);
