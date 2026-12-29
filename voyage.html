@@ -1,0 +1,173 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#071827">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Сигнал"><link rel="apple-touch-icon" href="./voyage.png"><link rel="icon" href="./voyage.png">
+<title>За сигналом</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}body{display:grid;place-items:center;isolation:isolate;color:#f5fbff;font:17px/1.45 system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 70% 108%,#178e95 0,#123d57 37%,transparent 66%),linear-gradient(148deg,#173654,#06131f 71%)}
+main{width:min(86vw,440px);padding-bottom:7vh;text-align:center;z-index:1}
+h1{font-size:clamp(34px,6.2vw,55px);line-height:1.04;letter-spacing:-.043em;margin:19px 0 12px}
+p{padding:0;margin:0}#label{font-weight:550;color:#c1dfeb;min-height:1.5em}
+header{margin:auto;position:relative;width:86px;height:86px}header img{width:100%;border-radius:29%;box-shadow:0 12px 50px #0020387a}
+small{display:block;color:#b1d3e2;font-size:14px;min-height:1.6em;margin-top:12px;font-variant-numeric:tabular-nums}
+progress{display:block;background:#031722;accent-color:#ffc755;border:0;border-radius:20px;overflow:hidden;width:100%;height:10px;margin:25px auto 0}
+progress::-webkit-progress-bar{background:#041929}progress::-webkit-progress-value{background:linear-gradient(90deg,#ff9b48,#ffe677);border-radius:18px;transition:width .25s ease}
+button{color:#102235;background:#ffd263;padding:15px 26px;border-radius:20px;border:0;font:inherit;font-weight:700;cursor:pointer;margin-top:13px}
+[hidden]{display:none!important}.shore{position:absolute;width:100%;bottom:-1px;left:0;pointer-events:none;z-index:-1;max-height:23vh}
+iframe{position:fixed;inset:0;width:100%;height:100%;z-index:2;border:none;color-scheme:light;display:block;background:#071827}
+@media(max-height:560px){header{height:56px;width:56px}h1{font-size:33px;margin:12px 0 6px}main{padding-bottom:0}progress{margin-top:14px}.shore{max-height:11vh}}
+</style></head>
+<body>
+<svg aria-hidden="true" class="shore" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice">
+<path fill="#13516a" d="M0 128V53H96v36h49v-7h38v20h27V15h50v81h22V60h60v34h77v8h57v42h111v-33h55V71h42V26h54v73h31V59h52v10h65V52h17V28h40v62h57v27h67V85h70V27h20v48h80v95H0Z"/>
+<g fill="none" stroke="#05304a" stroke-width="5"><path d="M247 170V101Q443 56 542 14H562Q678 102 781 106V170M270 170V95M377 170V67M478 170V40M548 170V4M561 170V4M685 170V83"/><path d="M0 113Q576 95 1200 120" stroke-width="12"/></g>
+<path fill="#062039" d="M0 170V70h53v48h15V21h54v74h81v25h50v23h102v-15h25v16h149v29h121v-29h95v-20h26V85h47v20h36V55h52v49h43V88h45V48h39v71h35V96h60V30h48v38h50v116Z"/>
+<g fill="#ffc185"><path d="M81 36h7v8h-7zm18 0h8v8h-8zM80 76h7v8h-7zM100 58h7v8h-7zm764 9h8v8h-8zm19 20h8v8h-8zM1011 83h8v7h-8zM1140 44h7v8h-7zm0 38h7v8h-7z"/><circle cx="554" cy="5" r="4"/></g>
+</svg>
+<main><header><img src="./voyage.png" width="86" height="86" alt=""></header>
+<h1>За сигналом</h1><p role="status" id="label">Готовимся к поездке…</p>
+<progress id="bar" max="100" value="0" aria-label="Загрузка игры"></progress>
+<small id="hint"></small><button id="again" hidden>Продолжить загрузку</button>
+<noscript>Чтобы играть, включите JavaScript в Safari.</noscript></main>
+<script>/*! fflate · MIT
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */
+var Inflate=(()=>{var k=Object.defineProperty;var yr=Object.getOwnPropertyDescriptor;var wr=Object.getOwnPropertyNames;var mr=Object.prototype.hasOwnProperty;var xr=(r,n)=>{for(var t in n)k(r,t,{get:n[t],enumerable:!0})},zr=(r,n,t,a)=>{if(n&&typeof n=="object"||typeof n=="function")for(let e of wr(n))!mr.call(r,e)&&e!==t&&k(r,e,{get:()=>n[e],enumerable:!(a=yr(n,e))||a.enumerable});return r};var Ar=r=>zr(k({},"__esModule",{value:!0}),r);var Pr={};xr(Pr,{gunzipSync:()=>ur});var f=Uint8Array,S=Uint16Array,Mr=Int32Array,er=new f([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),ir=new f([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Sr=new f([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ar=function(r,n){for(var t=new S(31),a=0;a<31;++a)t[a]=n+=1<<r[a-1];for(var e=new Mr(t[30]),a=1;a<30;++a)for(var c=t[a];c<t[a+1];++c)e[c]=c-t[a]<<5|a;return{b:t,r:e}},or=ar(er,2),sr=or.b,Ur=or.r;sr[28]=258,Ur[258]=28;var fr=ar(ir,0),Fr=fr.b,Hr=fr.r,j=new S(32768);for(o=0;o<32768;++o)g=(o&43690)>>1|(o&21845)<<1,g=(g&52428)>>2|(g&13107)<<2,g=(g&61680)>>4|(g&3855)<<4,j[o]=((g&65280)>>8|(g&255)<<8)>>1;var g,o,I=function(r,n,t){for(var a=r.length,e=0,c=new S(n);e<a;++e)r[e]&&++c[r[e]-1];var y=new S(n);for(e=1;e<n;++e)y[e]=y[e-1]+c[e-1]<<1;var p;if(t){p=new S(1<<n);var z=15-n;for(e=0;e<a;++e)if(r[e])for(var U=e<<4|r[e],w=n-r[e],i=y[r[e]-1]++<<w,s=i|(1<<w)-1;i<=s;++i)p[j[i]>>z]=U}else for(p=new S(a),e=0;e<a;++e)r[e]&&(p[e]=j[y[r[e]-1]++]>>15-r[e]);return p},Z=new f(288);for(o=0;o<144;++o)Z[o]=8;var o;for(o=144;o<256;++o)Z[o]=9;var o;for(o=256;o<280;++o)Z[o]=7;var o;for(o=280;o<288;++o)Z[o]=8;var o,hr=new f(32);for(o=0;o<32;++o)hr[o]=5;var o;var Dr=I(Z,9,1);var Tr=I(hr,5,1),W=function(r){for(var n=r[0],t=1;t<r.length;++t)r[t]>n&&(n=r[t]);return n},u=function(r,n,t){var a=n/8|0;return(r[a]|r[a+1]<<8)>>(n&7)&t},Y=function(r,n){var t=n/8|0;return(r[t]|r[t+1]<<8|r[t+2]<<16)>>(n&7)},Cr=function(r){return(r+7)/8|0},Ir=function(r,n,t){return(n==null||n<0)&&(n=0),(t==null||t>r.length)&&(t=r.length),new f(r.subarray(n,t))};var Zr=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],l=function(r,n,t){var a=new Error(n||Zr[r]);if(a.code=r,Error.captureStackTrace&&Error.captureStackTrace(a,l),!t)throw a;return a},Br=function(r,n,t,a){var e=r.length,c=a?a.length:0;if(!e||n.f&&!n.l)return t||new f(0);var y=!t,p=y||n.i!=2,z=n.i;y&&(t=new f(e*3));var U=function(rr){var nr=t.length;if(rr>nr){var tr=new f(Math.max(nr*2,rr));tr.set(t),t=tr}},w=n.f||0,i=n.p||0,s=n.b||0,x=n.l,B=n.d,F=n.m,D=n.n,G=e*8;do{if(!x){w=u(r,i,1);var O=u(r,i+1,3);if(i+=3,O)if(O==1)x=Dr,B=Tr,F=9,D=5;else if(O==2){var P=u(r,i,31)+257,J=u(r,i+10,15)+4,K=P+u(r,i+5,31)+1;i+=14;for(var T=new f(K),$=new f(19),h=0;h<J;++h)$[Sr[h]]=u(r,i+h*3,7);i+=J*3;for(var Q=W($),lr=(1<<Q)-1,vr=I($,Q,1),h=0;h<K;){var V=vr[u(r,i,lr)];i+=V&15;var v=V>>4;if(v<16)T[h++]=v;else{var A=0,E=0;for(v==16?(E=3+u(r,i,3),i+=2,A=T[h-1]):v==17?(E=3+u(r,i,7),i+=3):v==18&&(E=11+u(r,i,127),i+=7);E--;)T[h++]=A}}var X=T.subarray(0,P),m=T.subarray(P);F=W(X),D=W(m),x=I(X,F,1),B=I(m,D,1)}else l(1);else{var v=Cr(i)+4,q=r[v-4]|r[v-3]<<8,L=v+q;if(L>e){z&&l(0);break}p&&U(s+q),t.set(r.subarray(v,L),s),n.b=s+=q,n.p=i=L*8,n.f=w;continue}if(i>G){z&&l(0);break}}p&&U(s+131072);for(var cr=(1<<F)-1,pr=(1<<D)-1,H=i;;H=i){var A=x[Y(r,i)&cr],M=A>>4;if(i+=A&15,i>G){z&&l(0);break}if(A||l(2),M<256)t[s++]=M;else if(M==256){H=i,x=null;break}else{var d=M-254;if(M>264){var h=M-257,C=er[h];d=u(r,i,(1<<C)-1)+sr[h],i+=C}var N=B[Y(r,i)&pr],R=N>>4;N||l(3),i+=N&15;var m=Fr[R];if(R>3){var C=ir[R];m+=Y(r,i)&(1<<C)-1,i+=C}if(i>G){z&&l(0);break}p&&U(s+131072);var b=s+d;if(s<m){var _=c-m,gr=Math.min(m,b);for(_+s<0&&l(3);s<gr;++s)t[s]=a[_+s]}for(;s<b;++s)t[s]=t[s-m]}}n.l=x,n.p=H,n.b=s,n.f=w,x&&(w=1,n.m=F,n.d=B,n.n=D)}while(!w);return s!=t.length&&y?Ir(t,0,s):t.subarray(0,s)};var Er=new f(0);var Gr=function(r){(r[0]!=31||r[1]!=139||r[2]!=8)&&l(6,"invalid gzip data");var n=r[3],t=10;n&4&&(t+=(r[10]|r[11]<<8)+2);for(var a=(n>>3&1)+(n>>4&1);a>0;a-=!r[t++]);return t+(n&2)},Or=function(r){var n=r.length;return(r[n-4]|r[n-3]<<8|r[n-2]<<16|r[n-1]<<24)>>>0};function ur(r,n){var t=Gr(r);return t+8>r.length&&l(6,"invalid gzip data"),Br(r.subarray(t,-8),{i:2},n&&n.out||new f(Or(r)),n&&n.dictionary)}var qr=typeof TextDecoder<"u"&&new TextDecoder,Lr=0;try{qr.decode(Er,{stream:!0}),Lr=1}catch{}return Ar(Pr);})();
+</script>
+<script>
+'use strict';
+(async()=>{
+ const items=[{"file":"p29-01.bin","bytes":9010942,"raw":12582912,"sha":"a0c0e253cb7c1e4dbd9f70a7f4f6879cf534eb0eea252fe02119da0ec2e67969"},{"file":"p29-02.bin","bytes":9285904,"raw":12582912,"sha":"dc4a4e9def083867fb0331764f6940fd21e5cc5d29f3092c688e3fd68d96efcd"},{"file":"p29-03.bin","bytes":9276988,"raw":12582912,"sha":"38e9d6bd32b4db8021b56b4b7bfc423f006c26a1c873cc93dd3b9d34f66fa9da"},{"file":"p29-04.bin","bytes":9267088,"raw":12582912,"sha":"1c23611a7bbbc4d21aee67eceaa8e59a1d2152b94b1794c5de5a18237755847b"},{"file":"p29-05.bin","bytes":9244691,"raw":12582912,"sha":"452a1e5b2494036cee00e361c9184bd28da8603819d0af17b6db65b309f3ba04"},{"file":"p29-06.bin","bytes":9270420,"raw":12582912,"sha":"458b67956bb7ce8fcb8e0d3ed140ebf1d1cba811b512a66ade882cabe999f6a2"},{"file":"p29-07.bin","bytes":9065709,"raw":12582912,"sha":"731c41201b8e6b041b9e2e486bf98bd5608037ee4247ba16ee5dfc01058a1299"},{"file":"p29-08.bin","bytes":9407675,"raw":12582912,"sha":"a5c96c29f2e231f025cd9297ac6c2fb2ad888728e1175fa147f7e674702cebcd"},{"file":"p29-09.bin","bytes":9285083,"raw":12582912,"sha":"99db61d19e812be869fa93c185b9852f6ab0baba7c57f84978914534f7639097"},{"file":"p29-10.bin","bytes":7377088,"raw":11680656,"sha":"2fc35f3a5025560e4851ce6508b582ca2e7a578ba13fe1cbd50219cc46d71dd5"}],id="p29",el=s=>document.getElementById(s);
+ const label=el('label'),bar=el('bar'),hint=el('hint'),restart=el('again');
+ const code=location.hash.slice(1);
+ restart.onclick=()=>location.reload();
+ window.addEventListener('hashchange',()=>location.reload());
+ const fail=(m,retry=true)=>{
+  label.textContent=m;bar.hidden=true;hint.textContent='';restart.hidden=!retry
+ };
+ if(!/^[A-Za-z0-9_-]{43}$/.test(code)){
+  fail('Для входа отсканируйте семейный QR-код камерой iPad.',false);
+  return
+ }
+ if(!window.crypto?.subtle){fail('Откройте личную ссылку в Safari через HTTPS.',false);return}
+ let cache=null;
+ try{
+  const raw=Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+  raw.fill(0);
+  const bytes=items.reduce((sum,x)=>sum+x.bytes,0),mb=n=>(n/1e6).toFixed(1).replace('.',',');
+  const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+  try{cache=await caches.open('voyage-vault-'+id)}catch{}
+  const taken=items.map(()=>0);
+  function paint(i,n){
+   taken[i]=n;
+   const sum=taken.reduce((a,b)=>a+b,0);
+   bar.value=Math.floor(96*sum/bytes);
+   hint.textContent=mb(sum)+' из '+mb(bytes)+' МБ';
+  }
+  async function fetchOne(pos) {
+   const item=items[pos],url=new URL(item.file,location.href);
+   const adc=new TextEncoder().encode('voyage/'+id+'/'+pos);
+   const valid=async blob=>blob&&blob.byteLength===item.bytes&&(await hash(blob))===item.sha;
+   let buffer;
+   if(cache)try{
+    const hit=await cache.match(url.href);
+    if(hit){const b=await hit.arrayBuffer();if(await valid(b))buffer=b}
+   }catch{}
+   if(!buffer){
+    for(let n=0;n<3&&!buffer;n++){
+     let timer;
+     try{
+      const abort=new AbortController();
+      const clock=()=>{clearTimeout(timer);timer=setTimeout(()=>abort.abort(),35000)};
+      clock();
+      const resp=await fetch(url.href,{signal:abort.signal,cache:n?'reload':'default',credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!resp.ok)throw Error('http');
+      const data=new Uint8Array(item.bytes);
+      if(resp.body?.getReader){
+       const reader=resp.body.getReader();let size=0;
+       for(;;){
+        const {value,done}=await reader.read();if(done)break;
+        clock();data.set(value,size);size+=value.length;paint(pos,size)
+       }
+       if(size!==item.bytes)throw Error('length')
+      }else data.set(new Uint8Array(await resp.arrayBuffer()));
+      if(!await valid(data.buffer))throw Error('hash');
+      buffer=data.buffer
+     }catch{
+      if(n===2||!navigator.onLine)throw Error('network');
+      await new Promise(resolve=>setTimeout(resolve,500+1000*n))
+     }finally{clearTimeout(timer)}
+    }
+    if(cache)try{await cache.put(url.href,new Response(buffer))}catch{}
+   }
+   paint(pos,item.bytes);
+   let pack;
+   try{pack=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(buffer,0,12),additionalData:adc},key,new Uint8Array(buffer,12))}
+   catch{throw Error('key')}
+   buffer=null;
+   let blob;
+   if(typeof DecompressionStream==='function'){
+    try{blob=await new Response(new Blob([pack]).stream().pipeThrough(new DecompressionStream('gzip'))).blob()}catch{}
+   }
+   if(!blob||blob.size!==item.raw)blob=new Blob([Inflate.gunzipSync(new Uint8Array(pack))]);
+   if(blob.size!==item.raw)throw Error('unzip');
+   return blob;
+  }
+  label.textContent='Собираем мир…';paint(0,0);
+  const slices=[];
+  slices[0]=await fetchOne(0);
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./voyage-sw.js',{scope:'./voyage.html',updateViaCache:'none'}).catch(()=>{});
+  }
+  let ix=1,failed=false;
+  async function line(){
+   while(!failed&&ix<items.length){
+    const n=ix++;
+    try{slices[n]=await fetchOne(n)}catch(err){failed=true;throw err}
+   }
+  }
+  await Promise.all([line(),line()]);
+  label.textContent='Зажигаем маяки…';bar.value=100;hint.textContent='Почти готово';
+  const player=document.createElement('iframe'),game=new Blob(slices,{type:'text/html;charset=utf-8'});
+  slices.length=0;
+  const src=URL.createObjectURL(game);
+  player.title='Приключение';player.allow='autoplay; fullscreen; gamepad';player.allowFullscreen=true;
+  player.style.opacity='0';player.style.pointerEvents='none';
+  player.onload=()=>{
+   if(!player.contentDocument?.getElementById('iskra')){
+    player.remove();URL.revokeObjectURL(src);fail('Не удалось открыть игру. Закройте лишние вкладки и повторите.');return
+   }
+   document.querySelector('main').hidden=true;
+   player.style.opacity='1';player.style.pointerEvents='auto';
+   player.contentWindow.focus();
+   URL.revokeObjectURL(src);
+  };
+  player.src=src;document.body.appendChild(player);
+ }catch(e){
+  if(e.message==='key')fail('Этот ключ не подходит. Откройте новый семейный QR-код.',false);
+  else if(e.message==='network')fail('Проверьте интернет и нажмите «Продолжить загрузку».');
+  else fail('Загрузка прервалась. Закройте лишние вкладки и повторите.')
+ }
+})();
+</script></body></html>
